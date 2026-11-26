@@ -1,0 +1,5 @@
+# Quiz content model
+
+v0.3.0 ships two public draft editions (120 unique question IDs, six rounds of ten each). Drafts need editorial fact checking, difficulty balancing and duplicate-concept review before commercial use. No future content is included in the repository.
+
+Production design: questions(id, prompt, options, correct_answer, category, difficulty, source, review_status); editions(id, title, release_at, status); edition_questions(edition_id, question_id, round, position); hosts(id); sessions(id, host_id, edition_id, status); question_history(host_id, question_id, first_shown_at); edition_history(host_id, edition_id, completed_at). Enforce unique question IDs across published weekly editions and unique (host_id, question_id) history. Gate content server-side on release time and entitlement, do not send future questions or answers to player browsers. Local storage here is device-specific, not a security mechanism. No accounts or remote multiplayer in this release.
